@@ -14,6 +14,8 @@ provides no setting to enable it.
 This app closes that gap. It plays the input signal through the selected output device alongside
 the system's audio, with independent level controls for the instrument and for the overall output.
 
+<img src="docs/screenshot.png" alt="Jam Through on Android" width="320">
+
 ## How it works
 
 The audio path is native and mirrors the macOS app (`MonitorEngine`):
@@ -72,4 +74,4 @@ Android 8.0 (API 26) or newer. To build: JDK 17, the Android SDK (platform 35, N
 ## Not done
 
 - No level meter, no latency measurement or tuning UI.
-- Built and packaged here, but not yet tested on a real device or with a USB audio interface.
+- Tested on one Android phone only; behaviour and latency vary between devices.

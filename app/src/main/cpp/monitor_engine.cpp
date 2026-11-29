@@ -90,8 +90,8 @@ public:
     std::string info() {
         std::lock_guard<std::mutex> lock(mutex_);
         if (!output_) return "";
-        return std::to_string(output_->getSampleRate() / 1000) + " kHz, "
-               + std::to_string(output_->getBufferSizeInFrames()) + " frames buffer";
+        return std::to_string(output_->getSampleRate() / 1000) + " kHz · "
+               + std::to_string(output_->getBufferSizeInFrames()) + " frames";
     }
 
     oboe::DataCallbackResult onAudioReady(oboe::AudioStream* stream, void* audioData,

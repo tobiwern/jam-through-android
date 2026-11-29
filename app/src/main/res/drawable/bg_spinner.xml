@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/field" />
+            <stroke android:width="1dp" android:color="@color/card_stroke" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item android:gravity="center_vertical|end" android:right="14dp">
+        <vector
+            android:width="16dp"
+            android:height="16dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+            <path
+                android:fillColor="@color/text_secondary"
+                android:pathData="M7,10l5,5l5,-5z" />
+        </vector>
+    </item>
+</layer-list>

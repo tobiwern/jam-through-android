@@ -13,10 +13,15 @@ import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
+import java.util.Locale
 
 class MainActivity : Activity() {
     private lateinit var monitorSwitch: Switch
     private lateinit var statusText: TextView
+    private lateinit var statusDot: View
+    private lateinit var monitorCard: View
+    private lateinit var inputValue: TextView
+    private lateinit var outputValue: TextView
     private lateinit var inputSpinner: Spinner
     private lateinit var outputSpinner: Spinner
     private lateinit var inputSeek: SeekBar
@@ -36,6 +41,10 @@ class MainActivity : Activity() {
 
         monitorSwitch = findViewById(R.id.monitorSwitch)
         statusText = findViewById(R.id.status)
+        statusDot = findViewById(R.id.statusDot)
+        monitorCard = findViewById(R.id.monitorCard)
+        inputValue = findViewById(R.id.inputValue)
+        outputValue = findViewById(R.id.outputValue)
         inputSpinner = findViewById(R.id.inputDevice)
         outputSpinner = findViewById(R.id.outputDevice)
         inputSeek = findViewById(R.id.inputLevel)
@@ -110,6 +119,11 @@ class MainActivity : Activity() {
             MonitorController.status
         }
 
+        val monitoring = NativeEngine.nativeIsRunning()
+        statusText.setTextColor(getColor(if (monitoring) R.color.accent else R.color.text_secondary))
+        statusDot.setBackgroundResource(if (monitoring) R.drawable.dot_on else R.drawable.dot_off)
+        monitorCard.setBackgroundResource(if (monitoring) R.drawable.bg_card_active else R.drawable.bg_card)
+
         inputDevices = MonitorController.inputDevices()
         outputDevices = MonitorController.outputDevices()
         shownInput = fill(inputSpinner, inputDevices, MonitorController.selectedInput())
@@ -117,7 +131,13 @@ class MainActivity : Activity() {
 
         if (!inputSeek.isPressed) inputSeek.progress = (MonitorController.inputLevel * 100).toInt()
         if (!outputSeek.isPressed) outputSeek.progress = (MonitorController.outputLevel * 100).toInt()
+        showValues()
         refreshing = false
+    }
+
+    private fun showValues() {
+        inputValue.text = String.format(Locale.US, "%.1f×", inputSeek.progress / 100f)
+        outputValue.text = "${outputSeek.progress}%"
     }
 
     private fun fill(spinner: Spinner, devices: List<MonitorController.Device>, selected: String?): Int {
@@ -125,8 +145,8 @@ class MainActivity : Activity() {
         // Replacing the adapter would close an open dropdown, so only do it when the list changed.
         if (spinner.tag != names) {
             spinner.tag = names
-            val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, names)
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            val adapter = ArrayAdapter(this, R.layout.spinner_item, names)
+            adapter.setDropDownViewResource(R.layout.spinner_dropdown_item)
             spinner.adapter = adapter
         }
         val position = devices.indexOfFirst { it.key == selected } + 1
@@ -143,6 +163,7 @@ class MainActivity : Activity() {
     private fun seekListener(onChange: (Int) -> Unit) = object : SeekBar.OnSeekBarChangeListener {
         override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
             if (fromUser) onChange(progress)
+            showValues()
         }
 
         override fun onStartTrackingTouch(seekBar: SeekBar) {}
