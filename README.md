@@ -61,8 +61,14 @@ Use headphones. With the built-in microphone and speaker you will get feedback.
 
 ## Requirements
 
-Android 8.0 (API 26) or newer. To build: JDK 17, the Android SDK (platform 35, NDK 27, CMake
-3.22.1); `local.properties` must point to the SDK (`sdk.dir=...`).
+Android 8.0 (API 26) or newer. To build: JDK 17, the Android SDK (platform 36, NDK 27, CMake
+3.22.1); `local.properties` must point to the SDK (`sdk.dir=...`). If JDK 17 is installed via
+Homebrew on macOS but Java isn't found, set `JAVA_HOME` before running Gradle:
+
+```bash
+export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
+```
 
 ## Differences from the macOS app
 
